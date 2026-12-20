@@ -1,11 +1,8 @@
 
-name: Download Fabric Loom
+name: Download Fabric Loom Dependencies
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: write
@@ -18,17 +15,28 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download Loom
+      - name: Download Dependencies
         run: |
-          mkdir -p loom
-          cd loom
-          wget -r -np -nH --cut-dirs=3 \
-            https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.20-SNAPSHOT/
+          mkdir -p local-maven
 
-      - name: Commit downloaded files
+          download() {
+            url="$1"
+            wget -P "$(dirname "local-maven/$2")" "$url" \
+              -O "local-maven/$2"
+          }
+
+          download \
+            https://maven.fabricmc.net/net/fabricmc/stitch/0.6.2/stitch-0.6.2.pom \
+            net/fabricmc/stitch/0.6.2/stitch-0.6.2.pom
+
+          download \
+            https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.15.0/tiny-remapper-0.15.0.pom \
+            net/fabricmc/tiny-remapper/0.15.0/tiny-remapper-0.15.0.pom
+
+      - name: Commit files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add loom/
-          git diff --cached --quiet || git commit -m "Download Fabric Loom Maven files"
+          git add local-maven/
+          git diff --cached --quiet || git commit -m "Add Fabric dependencies"
           git push
