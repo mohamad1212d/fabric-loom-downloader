@@ -3,6 +3,9 @@ name: Download Fabric Loom
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   download:
@@ -12,9 +15,7 @@ jobs:
       - name: Download Loom from Fabric Maven
         run: |
           mkdir -p loom
-          cd loom
-          wget -r -np -nH \
-            --cut-dirs=3 \
+          wget -r -np -nH --cut-dirs=3 \
             https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.20-SNAPSHOT/
 
       - name: Upload downloaded files
