@@ -1,5 +1,5 @@
 
-name: Download Fabric Loom Dependencies
+name: Download Fabric Dependencies
 
 on:
   workflow_dispatch:
@@ -19,25 +19,40 @@ jobs:
         run: |
           set -e
 
-          download() {
-            url="$1"
-            path="local-maven/$2"
+          BASE="https://maven.fabricmc.net"
 
+          download() {
+            path="local-maven/$1"
             mkdir -p "$(dirname "$path")"
 
-            echo "Downloading: $2"
+            echo "Downloading $1"
 
-            curl -fL --retry 3 "$url" -o "$path"
+            curl -fL --retry 3 "$BASE/$1" -o "$path"
           }
 
-          # Fabric dependencies
-          download \
-            https://maven.fabricmc.net/net/fabricmc/stitch/0.6.2/stitch-0.6.2.pom \
-            net/fabricmc/stitch/0.6.2/stitch-0.6.2.pom
+          # Unpick
+          download net/fabricmc/unpick/unpick/3.0.0-beta.13/unpick-3.0.0-beta.13.pom
+          download net/fabricmc/unpick/unpick/3.0.0-beta.13/unpick-3.0.0-beta.13.jar
 
-          download \
-            https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.15.0/tiny-remapper-0.15.0.pom \
-            net/fabricmc/tiny-remapper/0.15.0/tiny-remapper-0.15.0.pom
+          # Unpick Format Utils
+          download net/fabricmc/unpick/unpick-format-utils/3.0.0-beta.13/unpick-format-utils-3.0.0-beta.13.pom
+          download net/fabricmc/unpick/unpick-format-utils/3.0.0-beta.13/unpick-format-utils-3.0.0-beta.13.jar
+
+          # Lorenz Tiny
+          download net/fabricmc/lorenz-tiny/4.0.2/lorenz-tiny-4.0.2.pom
+          download net/fabricmc/lorenz-tiny/4.0.2/lorenz-tiny-4.0.2.jar
+
+          # Mercury
+          download net/fabricmc/mercury/0.4.3/mercury-0.4.3.pom
+          download net/fabricmc/mercury/0.4.3/mercury-0.4.3.jar
+
+          # Class Tweaker
+          download net/fabricmc/class-tweaker/0.3.0/class-tweaker-0.3.0.pom
+          download net/fabricmc/class-tweaker/0.3.0/class-tweaker-0.3.0.jar
+
+          # Mercury Mixin
+          download net/fabricmc/mercurymixin/0.2.2/mercurymixin-0.2.2.pom
+          download net/fabricmc/mercurymixin/0.2.2/mercurymixin-0.2.2.jar
 
       - name: Commit downloaded files
         run: |
@@ -46,6 +61,6 @@ jobs:
 
           git add local-maven/
 
-          git diff --cached --quiet || git commit -m "Download Fabric dependencies"
+          git diff --cached --quiet || git commit -m "Add Fabric Loom dependencies"
 
           git push
