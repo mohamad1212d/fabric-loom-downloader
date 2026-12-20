@@ -1,0 +1,24 @@
+
+name: Download Fabric Loom
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Loom from Fabric Maven
+        run: |
+          mkdir -p loom
+          cd loom
+          wget -r -np -nH \
+            --cut-dirs=3 \
+            https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.20-SNAPSHOT/
+
+      - name: Upload downloaded files
+        uses: actions/upload-artifact@v4
+        with:
+          name: fabric-loom-maven
+          path: loom/
