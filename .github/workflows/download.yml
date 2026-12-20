@@ -17,14 +17,20 @@ jobs:
 
       - name: Download Dependencies
         run: |
-          mkdir -p local-maven
+          set -e
 
           download() {
             url="$1"
-            wget -P "$(dirname "local-maven/$2")" "$url" \
-              -O "local-maven/$2"
+            path="local-maven/$2"
+
+            mkdir -p "$(dirname "$path")"
+
+            echo "Downloading: $2"
+
+            curl -fL --retry 3 "$url" -o "$path"
           }
 
+          # Fabric dependencies
           download \
             https://maven.fabricmc.net/net/fabricmc/stitch/0.6.2/stitch-0.6.2.pom \
             net/fabricmc/stitch/0.6.2/stitch-0.6.2.pom
@@ -33,10 +39,13 @@ jobs:
             https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.15.0/tiny-remapper-0.15.0.pom \
             net/fabricmc/tiny-remapper/0.15.0/tiny-remapper-0.15.0.pom
 
-      - name: Commit files
+      - name: Commit downloaded files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add local-maven/
-          git diff --cached --quiet || git commit -m "Add Fabric dependencies"
+
+          git diff --cached --quiet || git commit -m "Download Fabric dependencies"
+
           git push
