@@ -1,0 +1,223 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.fabricmc",
+    "module": "fabric-loom",
+    "version": "1.20-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.plugin.api-version": "9.9.0",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "fabric-loom-1.20-SNAPSHOT.jar",
+          "url": "fabric-loom-1.20-SNAPSHOT.jar",
+          "size": 1606335,
+          "sha512": "5e8cdd7f541d6a88ea9b2c47678ab200820fdcf5e95cffacdc79d0c284f40a8d203d0894337e93af65f7473d5df68009c8e68adff44186b4a128c9d0d7815f16",
+          "sha256": "c4ecf8222f1429a4ff28acc11f6af3f245ca9cfa2ea732f167d2ddbfe649394e",
+          "sha1": "1de0cff763b8cd20bdd4328e2892e86dcd519ce4",
+          "md5": "f6005cc84255b5f047243d25c1a99629"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.plugin.api-version": "9.9.0",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.14.0"
+          }
+        },
+        {
+          "group": "org.ow2.asm",
+          "module": "asm",
+          "version": {
+            "requires": "9.10.1"
+          }
+        },
+        {
+          "group": "org.ow2.asm",
+          "module": "asm-analysis",
+          "version": {
+            "requires": "9.10.1"
+          }
+        },
+        {
+          "group": "org.ow2.asm",
+          "module": "asm-commons",
+          "version": {
+            "requires": "9.10.1"
+          }
+        },
+        {
+          "group": "org.ow2.asm",
+          "module": "asm-tree",
+          "version": {
+            "requires": "9.10.1"
+          }
+        },
+        {
+          "group": "org.ow2.asm",
+          "module": "asm-util",
+          "version": {
+            "requires": "9.10.1"
+          }
+        },
+        {
+          "group": "net.fabricmc",
+          "module": "stitch",
+          "version": {
+            "requires": "0.6.2"
+          },
+          "excludes": [
+            {
+              "group": "*",
+              "module": "enigma"
+            },
+            {
+              "group": "*",
+              "module": "guava"
+            }
+          ]
+        },
+        {
+          "group": "net.fabricmc",
+          "module": "tiny-remapper",
+          "version": {
+            "requires": "0.15.0"
+          }
+        },
+        {
+          "group": "net.fabricmc",
+          "module": "class-tweaker",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.fabricmc",
+          "module": "mapping-io",
+          "version": {
+            "requires": "0.8.0"
+          }
+        },
+        {
+          "group": "net.fabricmc",
+          "module": "lorenz-tiny",
+          "version": {
+            "requires": "4.0.2"
+          },
+          "excludes": [
+            {
+              "group": "*",
+              "module": "*"
+            }
+          ]
+        },
+        {
+          "group": "net.fabricmc",
+          "module": "mercury",
+          "version": {
+            "requires": "0.4.3"
+          }
+        },
+        {
+          "group": "net.fabricmc",
+          "module": "mercurymixin",
+          "version": {
+            "requires": "0.2.2"
+          }
+        },
+        {
+          "group": "net.fabricmc.unpick",
+          "module": "unpick",
+          "version": {
+            "requires": "3.0.0-beta.13"
+          }
+        },
+        {
+          "group": "net.fabricmc.unpick",
+          "module": "unpick-format-utils",
+          "version": {
+            "requires": "3.0.0-beta.13"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-metadata-jvm",
+          "version": {
+            "requires": "2.4.21"
+          },
+          "excludes": [
+            {
+              "group": "*",
+              "module": "*"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "fabric-loom-1.20-SNAPSHOT.jar",
+          "url": "fabric-loom-1.20-SNAPSHOT.jar",
+          "size": 1606335,
+          "sha512": "5e8cdd7f541d6a88ea9b2c47678ab200820fdcf5e95cffacdc79d0c284f40a8d203d0894337e93af65f7473d5df68009c8e68adff44186b4a128c9d0d7815f16",
+          "sha256": "c4ecf8222f1429a4ff28acc11f6af3f245ca9cfa2ea732f167d2ddbfe649394e",
+          "sha1": "1de0cff763b8cd20bdd4328e2892e86dcd519ce4",
+          "md5": "f6005cc84255b5f047243d25c1a99629"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.plugin.api-version": "9.9.0",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "fabric-loom-1.20-SNAPSHOT-sources.jar",
+          "url": "fabric-loom-1.20-SNAPSHOT-sources.jar",
+          "size": 946018,
+          "sha512": "374c5c28edc63379bd7cca13f2d91071981b3e1867b1a07ba5843c8d01b0efbf1e34e04b731e669467e33da2d0eed5a158e5a53ae7a821bafc23dda6ef7b878f",
+          "sha256": "1ecd5256cf773711f582530672b8138f6bfa0a4cd2ca2715afc250d3d8c3d04a",
+          "sha1": "51c80d8d0e1e5819f3196cbac37fded6d4da8f1e",
+          "md5": "055348f7f44d0f8e4eb9567a97127572"
+        }
+      ]
+    }
+  ]
+}
